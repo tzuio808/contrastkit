@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/demo/">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A local-first WCAG color contrast checker and accessible palette generator.">
+  <title>ContrastKit — Color with confidence</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="ContrastKit home"><span class="brand-icon">◒</span>contrast<span>kit</span></a>
+      <div class="top-actions"><span class="local-label"><i></i> RUNS IN YOUR BROWSER</span><a href="../README.md">Docs ↗</a></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow"><span></span> COLOR, MADE CLEARER</p>
+        <h1>Make color<br><em>work for everyone.</em></h1>
+        <p class="hero-copy">Check contrast, explore accessible color combinations, and export a palette that is ready for your next interface.</p>
+      </section>
+
+      <section class="layout" aria-label="ContrastKit color tools">
+        <div class="main-column">
+          <section class="card checker-card">
+            <div class="card-head"><div><p class="overline">01 / CONTRAST CHECKER</p><h2>Test a combination</h2></div><span class="spark">✳</span></div>
+            <div class="color-controls">
+              <div class="color-control">
+                <div class="control-label"><label for="foreground">Text color</label><span>FOREGROUND</span></div>
+                <div class="color-input-line"><input id="foreground" type="color" value="#20242b" aria-label="Choose text color"><input id="foreground-hex" class="hex-input" type="text" value="#20242b" spellcheck="false" aria-label="Text color hex value"></div>
+              </div>
+              <button id="swap" class="swap-button" type="button" title="Swap foreground and background" aria-label="Swap colors">↕</button>
+              <div class="color-control">
+                <div class="control-label"><label for="background">Background color</label><span>BACKGROUND</span></div>
+                <div class="color-input-line"><input id="background" type="color" value="#f2f0e9" aria-label="Choose background color"><input id="background-hex" class="hex-input" type="text" value="#f2f0e9" spellcheck="false" aria-label="Background color hex value"></div>
+              </div>
+            </div>
+            <div class="preview-wrap">
+              <div class="preview-meta"><span>LIVE PREVIEW</span><span id="preview-colors">#20242B ON #F2F0E9</span></div>
+              <div id="preview" class="preview" style="--foreground:#20242b;--background:#f2f0e9">
+                <div class="preview-label">Aa</div>
+                <div class="preview-copy"><strong>Thoughtful design starts here.</strong><p>Good contrast helps everyone read, understand, and enjoy your interface.</p><small>Small text preview · 14px</small></div>
+              </div>
+            </div>
+            <div class="result-row">
+              <div class="ratio-block"><span class="result-label">CONTRAST RATIO</span><div><strong id="ratio">—</strong><span> / 1</span></div><small id="result-message">Calculating your color pairing</small></div>
+              <div class="standards" aria-label="WCAG results">
+                <div class="standard" id="aa-normal"><span>AA</span><small>Normal</small><b>—</b></div>
+                <div class="standard" id="aa-large"><span>AA</span><small>Large</small><b>—</b></div>
+                <div class="standard" id="aaa-normal"><span>AAA</span><small>Normal</small><b>—</b></div>
+                <div class="standard" id="aaa-large"><span>AAA</span><small>Large</small><b>—</b></div>
+              </div>
+            </div>
+            <div class="recommendation" id="recommendation"><span class="recommendation-icon">✦</span><span id="recommendation-text">Choose two colors to see the strongest text color suggestion.</span><button id="apply-suggestion" type="button" disabled>Apply</button></div>
+          </section>
+
+          <section class="card palette-card">
+            <div class="card-head"><div><p class="overline">02 / PALETTE GENERATOR</p><h2>A full family of tones</h2><p class="subhead">Build a balanced scale from your background color.</p></div><button id="regenerate" class="quiet-button" type="button">↻ Refresh</button></div>
+            <div id="palette" class="palette-grid" aria-live="polite"></div>
+            <div class="palette-footer"><span>SELECT A SWATCH TO COPY ITS HEX VALUE</span><div><button id="copy-css" class="outline-button" type="button">Copy CSS</button><button id="download-json" class="solid-button" type="button">Export tokens ↓</button></div></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="card tips-card">
+            <p class="overline">THE QUICK GUIDE</p><h2>What do the scores mean?</h2>
+            <div class="guide-item"><span class="guide-mark pass">AA</span><div><strong>AA · 4.5:1</strong><p>Minimum for regular body text.</p></div></div>
+            <div class="guide-item"><span class="guide-mark pass">AA+</span><div><strong>AA Large · 3:1</strong><p>Large text is at least 18pt or 14pt bold.</p></div></div>
+            <div class="guide-item"><span class="guide-mark high">AAA</span><div><strong>AAA · 7:1</strong><p>Enhanced contrast for regular text.</p></div></div>
+            <div class="guide-note">ContrastKit reports WCAG 2.x contrast ratios for opaque colors. It is a useful check, not a complete accessibility audit.</div>
+          </section>
+          <section class="card export-card">
+            <p class="overline">03 / DEVELOPER HANDOFF</p><h2>Ready for your codebase</h2><p class="subhead">Take the colors with you. Export named design tokens as CSS variables or JSON.</p>
+            <label for="palette-name">Palette name</label><input id="palette-name" class="name-input" type="text" value="brand" maxlength="32">
+            <div class="export-preview"><span>CSS VARIABLE</span><code id="token-preview">--brand-50: #f8f8f8;</code></div>
+            <div class="privacy-line"><span>⌑</span><p>All calculations happen locally. No colors, files, or personal data are sent anywhere.</p></div>
+          </section>
+        </aside>
+      </section>
+      <footer><span>BETTER CONTRAST. BETTER EXPERIENCES.</span><span>CONTRASTKIT <b>v1.0.0</b> · ZERO DEPENDENCIES</span></footer>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
